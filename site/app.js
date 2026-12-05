@@ -451,21 +451,29 @@ function cardBadges(card) {
   ];
 }
 
-function cardTile(card) {
+function cardTile(card, { locationMark = false } = {}) {
   const frontBadges = cardBadges(card);
   const backBadges = cardBadges(card);
   const hasMeta = frontBadges.some(Boolean);
+  const hasKnownLocation = Boolean(card.holder || card.location);
   const tile = h('article', {
     class: `card${card.effectStatus === 'pending' ? ' is-pending' : ''}`,
     tabindex: '0',
     role: 'button',
-    'aria-label': `Show effects for ${card.name}`,
+    'aria-label': `Show details for ${card.name}${locationMark ? (hasKnownLocation ? ', known location' : ', location unknown') : ''}`,
     'aria-expanded': 'false',
   },
     h('div', { class: 'card-inner' },
       h('div', { class: 'card-face card-front' },
         h('div', { class: 'card-frame' },
-          h('div', { class: 'card-art' }, artNode(card)),
+          h('div', { class: 'card-art' }, artNode(card),
+            locationMark
+              ? h('span', {
+                  class: `loc-mark ${hasKnownLocation ? 'known' : 'unknown'}`,
+                  title: hasKnownLocation ? 'Known location' : 'Location unknown',
+                  'aria-hidden': 'true',
+                }, hasKnownLocation ? '◆' : '?')
+              : null),
           h('div', { class: 'card-banner' },
             h('h3', {}, card.name),
             h('span', { class: 'flip-icon', 'aria-hidden': 'true' }, '↻')),
@@ -492,6 +500,7 @@ function cardTile(card) {
             !card.effects?.immediate && card.summary
               ? h('p', { class: 'flip-summary' }, card.summary)
               : null,
+            card.rumoured ? h('p', { class: 'flip-label' }, 'What we know') : null,
             card.notes ? h('p', { class: 'flip-notes' }, card.notes) : null,
             !card.summary && !card.effects?.immediate && card.known === false
               ? h('p', { class: 'flip-summary' }, 'The card’s face has not been revealed.')
@@ -520,7 +529,7 @@ function cardTile(card) {
   const toggle = () => {
     const flipped = tile.classList.toggle('is-flipped');
     tile.setAttribute('aria-expanded', String(flipped));
-    tile.setAttribute('aria-label', flipped ? `Show front of ${card.name}` : `Show effects for ${card.name}`);
+    tile.setAttribute('aria-label', flipped ? `Show front of ${card.name}` : `Show details for ${card.name}`);
     front.setAttribute('aria-hidden', String(flipped));
     back.setAttribute('aria-hidden', String(!flipped));
   };
@@ -700,15 +709,31 @@ function renderParty(main) {
 }
 
 function renderCards(main) {
-  const cards = activeCards()
-    .filter((c) => c.known !== false)
+  const rumoured = (state.data.rumours ?? []).map((r) => {
+    const slug = r.card.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    return {
+      id: `rumour-${slug}`,
+      name: r.card,
+      art: `img/cards/${slug}.jpg`,
+      known: true,
+      rumoured: true,
+      notes: r.fact,
+    };
+  });
+
+  const cards = [...activeCards().filter((c) => c.known !== false), ...rumoured]
     .sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }));
 
   main.append(h('section', { class: 'band' },
     h('h2', {}, 'Known cards', h('span', { class: 'count' }, cards.length)),
-    h('p', { class: 'lede' }, 'Cards whose names and effects we have recorded.'),
+    h('p', { class: 'lede' }, 'Cards we know by name. Some are fully recorded; others are only rumoured.'),
+    h('p', { class: 'location-key' },
+      h('span', { class: 'key-item' },
+        h('span', { class: 'loc-mark known', 'aria-hidden': 'true' }, '◆'), 'Known location'),
+      h('span', { class: 'key-item' },
+        h('span', { class: 'loc-mark unknown', 'aria-hidden': 'true' }, '?'), 'Location unknown')),
     cards.length
-      ? h('div', { class: 'grid' }, cards.map((c) => cardTile(c)))
+      ? h('div', { class: 'grid' }, cards.map((c) => cardTile(c, { locationMark: true })))
       : h('p', { class: 'empty' }, 'No known cards yet.'),
   ));
 }
@@ -732,19 +757,6 @@ function renderEffects(main) {
   ));
 }
 
-function renderRumours(main) {
-  const rumours = state.data.rumours ?? [];
-  if (!rumours.length) return;
-  main.append(h('section', { class: 'band rumours-band' },
-    h('h2', {}, 'What we have heard', h('span', { class: 'count' }, rumours.length)),
-    h('p', { class: 'lede' }, 'Facts and rumours about cards we have not fully identified or located.'),
-    h('ul', { class: 'rumours' }, rumours.map((r) => h('li', {},
-      h('strong', { class: 'rumour-card' }, r.card),
-      h('span', { class: 'rumour-fact' }, r.fact),
-    ))),
-  ));
-}
-
 function render() {
   document.title = `Deck of Many Things · ${state.data.party.name}`;
   $('#party-name').textContent = state.data.party.name;
@@ -759,7 +771,6 @@ function render() {
   if (state.view === 'party') renderParty(main);
   else renderCards(main);
   renderEffects(main);
-  renderRumours(main);
 }
 
 /* ---------- boot ---------- */

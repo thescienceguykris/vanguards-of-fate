@@ -31,7 +31,7 @@ This tracker is only for the **22-card deck**.
 
 - `characters`: your party. `id` must be lowercase letters, numbers and hyphens.
 - `locations`: anywhere a card can be other than with a character. Add your own, such as `{ "id": "vault", "name": "Guild vault" }`.
-- `rumours`: facts the party has heard about cards they have not fully identified or located. Each entry is `{ "card": "Jester", "fact": "..." }`.
+- `rumours`: facts the party has heard about cards they have not fully identified or located. Each entry is `{ "card": "Jester", "fact": "..." }`, and appears as a rumoured card on the Known cards page.
 - `cards[]`: each card has either `holder` (a character id) **or** `location` (a location id). Never both.
 - `known`: set to `false` for a face-down card whose name and effect are unknown; the site shows a card back and no effect text.
 - `destroyed`: set to `true` for a card that has been destroyed but still needs tracking.
