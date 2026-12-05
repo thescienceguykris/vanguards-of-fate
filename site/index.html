@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deck of Many Things · Vanguard of Fate</title>
+  <meta name="description" content="Tracking the Deck of Many Things for the Vanguard of Fate.">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <p class="eyebrow">The Deck of Many Things</p>
+      <h1 id="party-name">Vanguard of Fate</h1>
+      <p id="tagline" class="tagline"></p>
+      <p id="stats" class="stats" aria-live="polite"></p>
+    </div>
+  </header>
+
+  <nav class="toolbar" aria-label="Views">
+    <div class="wrap toolbar-inner">
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" id="tab-party" aria-selected="true">By character</button>
+        <button type="button" role="tab" id="tab-cards" aria-selected="false">All cards</button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main" class="wrap" tabindex="-1">
+    <p class="empty">Shuffling the deck…</p>
+  </main>
+
+</body>
+</html>

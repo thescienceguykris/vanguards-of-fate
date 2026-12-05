@@ -1,0 +1,442 @@
+{
+  "party": {
+    "name": "Vanguard of Fate",
+    "tagline": "Who drew what from the Deck of Many Things, and where every card is now."
+  },
+  "deck": {
+    "variant": 22,
+    "showRemaining": true
+  },
+  "characters": [
+    {
+      "id": "eli",
+      "name": "Eli",
+      "player": "Kris",
+      "class": ""
+    },
+    {
+      "id": "ciruk",
+      "name": "Ciruk",
+      "player": "Aaron",
+      "class": ""
+    },
+    {
+      "id": "alejandro",
+      "name": "Alejandro",
+      "player": "Fran",
+      "class": ""
+    },
+    {
+      "id": "kathryx",
+      "name": "Kathryx",
+      "player": "Tom",
+      "class": ""
+    }
+  ],
+  "locations": [
+    {
+      "id": "hell",
+      "name": "With Zariel, in Hell",
+      "description": "Held by Zariel, the devil, in Hell."
+    },
+    {
+      "id": "dwarves",
+      "name": "With the Dwarves",
+      "description": "Three cards held by the Dwarves. Their faces are unknown."
+    },
+    {
+      "id": "euryale-partner",
+      "name": "With Euryale's partner",
+      "description": "A card held by Euryale's partner. Its face is unknown."
+    },
+    {
+      "id": "amrock-lake",
+      "name": "Amrock Lake of Steam",
+      "description": "A single card somewhere in the Amrock Lake of Steam."
+    },
+    {
+      "id": "unknown",
+      "name": "Whereabouts unknown",
+      "description": "Nobody at the table knows."
+    }
+  ],
+  "rumours": [
+    {
+      "card": "Jester",
+      "fact": "Associated with some sort of fey-like trickster. The figure appears more neutral chaos than straightforwardly evil, although that does not make them trustworthy."
+    },
+    {
+      "card": "Star",
+      "fact": "Appears capable of enhancing an individual. The name Urbeth was mentioned in connection with it."
+    },
+    {
+      "card": "Fates",
+      "fact": "Connected to someone strongly aligned with divination magic."
+    },
+    {
+      "card": "Key",
+      "fact": "Appears connected with a treasure hunter, with an additional possible link to dwarves."
+    },
+    {
+      "card": "Void",
+      "fact": "Seems capable of “banishing something from memory.”"
+    },
+    {
+      "card": "Fool",
+      "fact": "Apparently has been used to manipulate."
+    }
+  ],
+  "cards": [
+    {
+      "id": "balance",
+      "name": "Balance",
+      "sigil": "⚖",
+      "art": "img/cards/balance.jpg",
+      "known": true,
+      "in13": false,
+      "summary": "Your alignment flips: lawful becomes chaotic, good becomes evil, and vice versa. True neutral or unaligned characters are unaffected.",
+      "effects": {
+        "immediate": "Your mind suffers a wrenching alteration, causing your alignment to change. Lawful becomes chaotic, good becomes evil, and vice versa. If you are true neutral or unaligned, this card has no effect on you.",
+        "action": "As an action, you can brandish this card at one creature you can see within 30 feet of yourself and drain its life force. The target must succeed on a DC 17 Constitution saving throw or take 4d8 necrotic damage. You then regain a number of hit points equal to the necrotic damage the target takes. Once this property is used, it can't be used again until the next dawn."
+      },
+      "holder": "kathryx",
+      "location": null,
+      "effectStatus": "none",
+      "notes": ""
+    },
+    {
+      "id": "euryale",
+      "name": "Euryale",
+      "sigil": "◉",
+      "art": "img/cards/euryale.jpg",
+      "known": true,
+      "in13": true,
+      "summary": "A medusa-faced curse: −2 to saving throws until a god or the Fates card lifts it.",
+      "effects": {
+        "immediate": "The card's medusa-like visage curses you. You take a −2 penalty on saving throws while cursed in this way. Only a god or the magic of The Fates card can end this curse.",
+        "action": "As an action, you can brandish this card at one creature you can see within 30 feet of yourself and attempt to turn it to stone. The target must succeed on a DC 17 Constitution saving throw, or it begins to turn to stone and has the restrained condition. The affected target must repeat the saving throw at the end of its next turn. On a successful save, the effect ends on the target. On a failed save, the target has the petrified condition (instead of the restrained condition) until it is removed by the Greater Restoration spell or similar magic. Once this property is used, it can't be used again until the next dawn."
+      },
+      "holder": "eli",
+      "location": null,
+      "effectStatus": "none",
+      "notes": ""
+    },
+    {
+      "id": "knight",
+      "name": "Knight",
+      "sigil": "♞",
+      "art": "img/cards/knight.jpg",
+      "known": true,
+      "in13": true,
+      "summary": "A 4th-level fighter appears and serves you loyally until death.",
+      "effects": {
+        "immediate": "You gain the service of a 4th-level fighter who appears in a space you choose within 30 feet of you. The fighter is of the same race as you and serves you loyally until death, believing the fates have drawn him or her to you. You control this character.",
+        "action": "As an action, you can throw this card to an unoccupied space on the ground within 60 feet of yourself while speaking a command word, whereupon the card magically transforms into a deck defender (see chapter 9 for its stat block) for up to 1 minute or until you use an action to speak the command word again, whereupon it transforms back into a card. The deck defender obeys your spoken commands. If you issue no commands, it takes the Dodge action and moves to avoid danger. The deck defender reverts to a card early if it drops to 0 hit points. Once this property is used, it can't be used again until the next dawn."
+      },
+      "holder": "eli",
+      "location": null,
+      "effectStatus": "none",
+      "notes": ""
+    },
+    {
+      "id": "moon",
+      "name": "Moon",
+      "sigil": "☽",
+      "art": "img/cards/moon.jpg",
+      "known": true,
+      "in13": true,
+      "summary": "You're granted 1d3 wishes.",
+      "effects": {
+        "immediate": "You are granted the ability to cast the wish spell 1d3 times.",
+        "action": "As an action, you can speak a command word while touching this card and transform into a wolf-like biped for 1 minute. For that duration, you have resistance to bludgeoning, piercing, and slashing damage, and when you hit a target with a weapon or an unarmed strike, the target takes an extra 1d6 force damage. Once this property is used, it can't be used again until the next dawn."
+      },
+      "holder": "ciruk",
+      "location": null,
+      "effectStatus": "none",
+      "notes": ""
+    },
+    {
+      "id": "rogue",
+      "name": "Rogue",
+      "sigil": "♠",
+      "art": "img/cards/rogue.jpg",
+      "known": true,
+      "in13": true,
+      "summary": "An NPC of the DM's choosing secretly turns against you.",
+      "effects": {
+        "immediate": "A nonplayer character of the DM's choice becomes hostile toward you. The identity of your new enemy isn't known until the NPC or someone else reveals it. Nothing less than a wish spell or divine intervention can end the NPC's hostility toward you.",
+        "action": "When you hit a target with a weapon attack while holding this card, you can deal an extra 6d6 force damage to that target. Once this property is used, it can't be used again until the next dawn."
+      },
+      "holder": "ciruk",
+      "location": null,
+      "effectStatus": "none",
+      "notes": ""
+    },
+    {
+      "id": "sun",
+      "name": "Sun",
+      "sigil": "☀",
+      "art": "img/cards/sun.jpg",
+      "known": true,
+      "in13": true,
+      "summary": "Gain 50,000 XP and a wondrous item appears in your hands.",
+      "effects": {
+        "immediate": "You gain 50,000 XP, and a wondrous item (which the DM determines randomly) appears in your hands.",
+        "action": "As an action, you can brandish this card and use it to cast the Sunbeam spell (save DC 17), projecting the light from the card's face. Once this property is used, it can't be used again until the next dawn."
+      },
+      "holder": "kathryx",
+      "location": null,
+      "effectStatus": "none",
+      "notes": ""
+    },
+    {
+      "id": "talons",
+      "name": "Talons",
+      "sigil": "⚔",
+      "art": "img/cards/talons.jpg",
+      "known": true,
+      "in13": false,
+      "summary": "Every magic item you wear or carry is destroyed. Artifacts just vanish.",
+      "effects": {
+        "immediate": "Every magic item you wear or carry disintegrates. Artifacts in your possession aren't destroyed but do vanish.",
+        "action": "As an action, you can brandish this card and target one magic item you can see within 120 feet of yourself. If the item isn't an artifact, its magical properties are suppressed for 1 minute. Once this property is used, it can't be used again until the next dawn."
+      },
+      "holder": "kathryx",
+      "location": null,
+      "effectStatus": "none",
+      "notes": ""
+    },
+    {
+      "id": "donjon",
+      "name": "Donjon",
+      "sigil": "⛓",
+      "art": "img/cards/donjon.jpg",
+      "known": true,
+      "in13": false,
+      "summary": "You vanish into extradimensional imprisonment. Your gear stays behind.",
+      "effects": {
+        "immediate": "You disappear and become entombed in a state of suspended animation in an extradimensional sphere. Everything you were wearing and carrying stays behind in the space you occupied when you disappeared. You remain imprisoned until you are found and removed from the sphere. You can't be located by any divination magic, but a wish spell can reveal the location of your prison. You draw no more cards.",
+        "action": "As an action, you can brandish this card at one creature you can see within 30 feet of yourself. The target must succeed on a DC 17 Charisma saving throw, or it vanishes, transported to a prison on another plane of existence. After 1 minute, the target reappears in the space it left or in the nearest unoccupied space if that space is occupied. Once this property is used, it can't be used again until the next dawn."
+      },
+      "holder": "alejandro",
+      "location": null,
+      "effectStatus": "none",
+      "notes": ""
+    },
+    {
+      "id": "gem",
+      "name": "Gem",
+      "sigil": "◆",
+      "art": "img/cards/gem.jpg",
+      "known": true,
+      "in13": false,
+      "summary": "Treasure appears: a hoard of jewellery or gems worth 50,000 gp.",
+      "effects": {
+        "immediate": "Twenty-five pieces of jewelry worth 2,000 gp each or fifty gems worth 1,000 gp each appear at your feet.",
+        "action": "This card holds one 6th-level spell (chosen by the DM — Transport Via Plants). As an action, you can brandish this card and use it to cast the spell stored inside (spell attack bonus +9, save DC 17). Once this property is used, it can't be used again until the next dawn."
+      },
+      "holder": "kathryx",
+      "location": null,
+      "effectStatus": "none",
+      "notes": ""
+    },
+    {
+      "id": "puzzle",
+      "name": "Puzzle",
+      "sigil": "✧",
+      "art": "img/cards/puzzle.jpg",
+      "known": true,
+      "in13": false,
+      "summary": "Permanently reduce Intelligence by 1d4 + 1 (minimum 1). You may draw one extra card.",
+      "effects": {
+        "immediate": "Permanently reduce your Intelligence by 1d4 + 1 (to a minimum score of 1). You can draw one additional card beyond your declared draws.",
+        "action": "As an action, you can hold this card aloft and magically disable each trap within 60 feet of you that isn't behind total cover. A trap, for the purpose of this property, includes any object or mechanism that would inflict a sudden effect that was intended by its maker to cause harm or inconvenience. If the trap is the effect of a spell, such as Alarm, that trap is suppressed for 10 minutes instead of being disabled. Once this property is used, it can't be used again until the next dawn."
+      },
+      "holder": "alejandro",
+      "location": null,
+      "effectStatus": "none",
+      "notes": ""
+    },
+    {
+      "id": "ruin",
+      "name": "Ruin",
+      "sigil": "♜",
+      "art": "img/cards/ruin.jpg",
+      "known": true,
+      "in13": true,
+      "summary": "All wealth you carry or own, apart from magic items, is lost.",
+      "effects": {
+        "immediate": "All forms of wealth that you carry or own, other than magic items, are lost to you. Portable property vanishes. Businesses, buildings, and land you own are lost in a way that alters reality the least. Any documentation that proves you should own something lost to this card also disappears.",
+        "action": "As an action, you can brandish this card and use it to cast the Disintegrate spell (save DC 17). Once this property is used, it can't be used again until the next dawn."
+      },
+      "holder": "alejandro",
+      "location": null,
+      "effectStatus": "none",
+      "notes": ""
+    },
+    {
+      "id": "throne",
+      "name": "Throne",
+      "sigil": "♛",
+      "art": "img/cards/throne.jpg",
+      "known": true,
+      "in13": true,
+      "summary": "Expertise in Persuasion, and a keep in the world is yours if you can clear it.",
+      "effects": {
+        "immediate": "You gain proficiency in the Persuasion skill, and you double your proficiency bonus on checks made with that skill. In addition, you gain rightful ownership of a small keep somewhere in the world. However, the keep is currently in the hands of monsters, which you must clear out before you can claim the keep as yours.",
+        "action": "As an action, you can speak a command word while holding this card to gain advantage on Charisma (Intimidation or Persuasion) checks for 1 minute. In addition, for that duration, you can use this card to cast the Command spell (save DC 17) as an action. Once this property is used, it can't be used again until the next dawn."
+      },
+      "holder": "alejandro",
+      "location": null,
+      "effectStatus": "none",
+      "notes": ""
+    },
+    {
+      "id": "unknown-whereabouts",
+      "name": "Unknown card",
+      "sigil": "?",
+      "art": "img/cards/back.jpg",
+      "known": false,
+      "in13": false,
+      "summary": null,
+      "holder": null,
+      "location": "unknown",
+      "effectStatus": "none",
+      "notes": ""
+    },
+    {
+      "id": "comet",
+      "name": "Comet",
+      "sigil": "☄",
+      "art": "img/cards/comet.jpg",
+      "known": true,
+      "in13": false,
+      "summary": "Beat the next hostile monster entirely on your own and you gain enough XP for a level.",
+      "effects": {
+        "immediate": "If you single-handedly defeat the next hostile monster or group of monsters you encounter, you gain experience points enough to gain one level. Otherwise, this card has no effect.",
+        "action": "As an action, you can hold this card aloft and call down a fiery meteor to a point you can see within 120 feet of yourself. Each creature within a 20-foot-radius sphere centered on that point must make a DC 17 Dexterity saving throw. On a failed save, a creature takes 6d6 bludgeoning damage and 6d6 fire damage, or half as much damage on a successful save. Once this property is used, it can't be used again until the next dawn."
+      },
+      "holder": null,
+      "location": "hell",
+      "effectStatus": "none",
+      "notes": ""
+    },
+    {
+      "id": "flames",
+      "name": "Flames",
+      "sigil": "♨",
+      "art": "img/cards/flames.jpg",
+      "known": true,
+      "in13": true,
+      "summary": "A powerful devil becomes your sworn enemy.",
+      "effects": {
+        "immediate": "A powerful devil becomes your enemy. The devil seeks your ruin and plagues your life, savoring your suffering before attempting to slay you. This enmity lasts until either you or the devil dies.",
+        "action": "As an action, you can hold this card aloft and summon a devil, which appears in an unoccupied space you can see within 30 feet of you. On each of your turns, you can issue a verbal command to the devil (no action required by you), and the devil obeys your commands. After 1 minute or when the devil's hit points drop to 0, the devil returns to the Lower Planes. Once this property is used, it can't be used again until the next dawn."
+      },
+      "holder": null,
+      "location": "hell",
+      "effectStatus": "none",
+      "notes": ""
+    },
+    {
+      "id": "skull",
+      "name": "Skull",
+      "sigil": "☠",
+      "art": "img/cards/skull.jpg",
+      "known": true,
+      "in13": true,
+      "summary": "An avatar of death appears and fights you alone.",
+      "effects": {
+        "immediate": "You summon an avatar of death—a ghostly humanoid skeleton clad in a tattered black robe and carrying a spectral scythe. It appears in a space of the DM's choice within 10 feet of you and attacks you, warning all others that you must win the battle alone. The avatar fights until you die or it drops to 0 hit points, whereupon it disappears. If anyone tries to help you, the helper summons its own avatar of death. A creature slain by an avatar of death can't be restored to life.",
+        "action": "As an action, you can brandish this card and use it to cast Spirit of Death (see chapter 7) as a 6th-level spell (spell attack bonus +9, save DC 17). Once this property is used, it can't be used again until the next dawn."
+      },
+      "holder": null,
+      "location": "hell",
+      "effectStatus": "none",
+      "notes": ""
+    },
+    {
+      "id": "sage",
+      "name": "Sage",
+      "sigil": "☉",
+      "art": "img/cards/sage.jpg",
+      "known": true,
+      "in13": false,
+      "summary": "Within a year, meditate on a question and receive a truthful answer, with the wisdom to apply it.",
+      "effects": {
+        "immediate": "At any time you choose within one year of drawing this card, you can ask a question in meditation and mentally receive a truthful answer to that question. Besides information, the answer helps you solve a puzzling problem or other dilemma. In other words, the knowledge comes with wisdom on how to apply it.",
+        "action": "As an action, you can brandish this card and use it to cast the Contact Other Plane spell. When you cast the spell in this way, your questions are answered by the mysterious figure depicted on the card. Once this property is used, it can't be used again until the next dawn."
+      },
+      "holder": null,
+      "location": "unknown",
+      "effectStatus": "none",
+      "destroyed": true,
+      "notes": "Ripped up and scattered across the world."
+    },
+    {
+      "id": "unknown-dwarves-1",
+      "name": "Unknown card",
+      "sigil": "?",
+      "art": "img/cards/back.jpg",
+      "known": false,
+      "in13": false,
+      "summary": null,
+      "holder": null,
+      "location": "dwarves",
+      "effectStatus": "none",
+      "notes": ""
+    },
+    {
+      "id": "unknown-dwarves-2",
+      "name": "Unknown card",
+      "sigil": "?",
+      "art": "img/cards/back.jpg",
+      "known": false,
+      "in13": false,
+      "summary": null,
+      "holder": null,
+      "location": "dwarves",
+      "effectStatus": "none",
+      "notes": ""
+    },
+    {
+      "id": "unknown-dwarves-3",
+      "name": "Unknown card",
+      "sigil": "?",
+      "art": "img/cards/back.jpg",
+      "known": false,
+      "in13": false,
+      "summary": null,
+      "holder": null,
+      "location": "dwarves",
+      "effectStatus": "none",
+      "notes": ""
+    },
+    {
+      "id": "unknown-euryale-partner",
+      "name": "Unknown card",
+      "sigil": "?",
+      "art": "img/cards/back.jpg",
+      "known": false,
+      "in13": false,
+      "summary": null,
+      "holder": null,
+      "location": "euryale-partner",
+      "effectStatus": "none",
+      "notes": ""
+    },
+    {
+      "id": "unknown-amrock-lake",
+      "name": "Unknown card",
+      "sigil": "?",
+      "art": "img/cards/back.jpg",
+      "known": false,
+      "in13": false,
+      "summary": null,
+      "holder": null,
+      "location": "amrock-lake",
+      "effectStatus": "none",
+      "notes": ""
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+#!/usr/bin/env node
+// Validates site/data/deck.json so a bad edit fails CI instead of breaking the site.
+import { readFileSync } from 'node:fs';
+
+const path = process.argv[2] ?? 'site/data/deck.json';
+const errors = [];
+const fail = (msg) => errors.push(msg);
+
+let data;
+try {
+  data = JSON.parse(readFileSync(path, 'utf8'));
+} catch (err) {
+  console.error(`✗ ${path}: ${err.message}`);
+  process.exit(1);
+}
+
+const ID = /^[a-z0-9][a-z0-9-]*$/;
+const EFFECTS = new Set(['none', 'pending', 'resolved']);
+
+function uniqueIds(list, label) {
+  const seen = new Set();
+  for (const item of list ?? []) {
+    if (typeof item.id !== 'string' || !ID.test(item.id)) fail(`${label}: bad id ${JSON.stringify(item.id)}`);
+    if (seen.has(item.id)) fail(`${label}: duplicate id "${item.id}"`);
+    seen.add(item.id);
+    if (typeof item.name !== 'string' || !item.name.trim()) fail(`${label} "${item.id}": missing name`);
+  }
+  return seen;
+}
+
+if (!data.party?.name) fail('party.name is required');
+if (![13, 22].includes(Number(data.deck?.variant))) fail('deck.variant must be 13 or 22');
+if (!Array.isArray(data.characters)) fail('characters must be an array');
+if (!Array.isArray(data.locations)) fail('locations must be an array');
+if (!Array.isArray(data.cards)) fail('cards must be an array');
+
+const chars = uniqueIds(data.characters, 'character');
+const locs = uniqueIds(data.locations, 'location');
+uniqueIds(data.cards, 'card');
+
+for (const card of data.cards ?? []) {
+  const where = `card "${card.id}"`;
+  const held = card.holder != null;
+  const placed = card.location != null;
+  if (held === placed) fail(`${where}: set exactly one of "holder" or "location"`);
+  if (held && !chars.has(card.holder)) fail(`${where}: holder "${card.holder}" is not a character`);
+  if (placed && !locs.has(card.location)) fail(`${where}: location "${card.location}" is not a location`);
+  if (card.effectStatus != null && !EFFECTS.has(card.effectStatus)) fail(`${where}: effectStatus must be none, pending or resolved`);
+  if (typeof card.in13 !== 'boolean') fail(`${where}: in13 must be true or false`);
+  if (card.effects != null) {
+    if (typeof card.effects.immediate !== 'string' || !card.effects.immediate.trim()) fail(`${where}: effects.immediate must be text`);
+    if (typeof card.effects.action !== 'string' || !card.effects.action.trim()) fail(`${where}: effects.action must be text`);
+  }
+}
+
+if (data.rumours != null) {
+  if (!Array.isArray(data.rumours)) fail('rumours must be an array');
+  else data.rumours.forEach((r, i) => {
+    if (typeof r?.card !== 'string' || !r.card.trim()) fail(`rumours[${i}].card is required`);
+    if (typeof r?.fact !== 'string' || !r.fact.trim()) fail(`rumours[${i}].fact is required`);
+  });
+}
+
+if (errors.length) {
+  console.error(`✗ ${path} has ${errors.length} problem(s):`);
+  for (const e of errors) console.error(`  - ${e}`);
+  process.exit(1);
+}
+
+const held = data.cards.filter((c) => c.holder).length;
+const rumours = data.rumours?.length ?? 0;
+console.log(`✓ ${path} is valid: ${data.cards.length} cards, ${data.characters.length} characters, ${held} held, ${rumours} rumours.`);
