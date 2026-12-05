@@ -17,6 +17,13 @@ try {
 const ID = /^[a-z0-9][a-z0-9-]*$/;
 const EFFECTS = new Set(['none', 'pending', 'resolved']);
 
+// Art must stay a relative file under img/ so a typo or bad edit cannot point
+// the page at a remote URL, a data: URI, or somewhere outside the site.
+const ART = /^img\/(?:[A-Za-z0-9._-]+\/)*[A-Za-z0-9._-]+$/;
+const isSafeArt = (p) => typeof p === 'string'
+  && ART.test(p)
+  && !p.split('/').some((part) => part === '.' || part === '..');
+
 function uniqueIds(list, label) {
   const seen = new Set();
   for (const item of list ?? []) {
@@ -45,6 +52,7 @@ for (const card of data.cards ?? []) {
   if (held && !chars.has(card.holder)) fail(`${where}: holder "${card.holder}" is not a character`);
   if (placed && !locs.has(card.location)) fail(`${where}: location "${card.location}" is not a location`);
   if (card.effectStatus != null && !EFFECTS.has(card.effectStatus)) fail(`${where}: effectStatus must be none, pending or resolved`);
+  if (card.art != null && !isSafeArt(card.art)) fail(`${where}: art must be a relative path under img/`);
   if (card.effects != null) {
     if (typeof card.effects.immediate !== 'string' || !card.effects.immediate.trim()) fail(`${where}: effects.immediate must be text`);
     if (typeof card.effects.action !== 'string' || !card.effects.action.trim()) fail(`${where}: effects.action must be text`);
