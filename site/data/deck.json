@@ -8,18 +8,12 @@
   ],
   "locations": [
     { "id": "hell", "name": "With Zariel, in Hell", "description": "Held by Zariel, the devil, in Hell." },
-    { "id": "dwarves", "name": "With the Dwarves", "description": "Three cards held by the Dwarves. Their faces are unknown." },
-    { "id": "euryale-partner", "name": "With Euryale's partner", "description": "A card held by Euryale's partner. Its face is unknown." },
-    { "id": "amrock-lake", "name": "Amrock Lake of Steam", "description": "A single card somewhere in the Amrock Lake of Steam." },
     { "id": "unknown", "name": "Whereabouts unknown", "description": "Nobody at the table knows." }
   ],
-  "rumours": [
-    { "card": "Jester", "fact": "Associated with some sort of fey-like trickster. The figure appears more neutral chaos than straightforwardly evil, although that does not make them trustworthy." },
-    { "card": "Star", "fact": "Appears capable of enhancing an individual. The name Urbeth was mentioned in connection with it." },
-    { "card": "Fates", "fact": "Connected to someone strongly aligned with divination magic." },
-    { "card": "Key", "fact": "Appears connected with a treasure hunter, with an additional possible link to dwarves." },
-    { "card": "Void", "fact": "Seems capable of “banishing something from memory.”" },
-    { "card": "Fool", "fact": "Apparently has been used to manipulate." }
+  "reports": [
+    "Three cards are reported to be with the Dwarves.",
+    "One card is reported to be with Euryale's partner.",
+    "One card is reported to be at Amrock Lake of Steam."
   ],
   "cards": [
     {
@@ -130,7 +124,6 @@
         "action": "As an action, you can speak a command word while holding this card to gain advantage on Charisma (Intimidation or Persuasion) checks for 1 minute. In addition, for that duration, you can use this card to cast the Command spell (save DC 17) as an action. Once this property is used, it can't be used again until the next dawn."
       }
     },
-    { "id": "unknown-whereabouts", "name": "Unknown card", "sigil": "?", "art": "img/cards/back.jpg", "known": false, "summary": null, "holder": null, "location": "unknown", "effectStatus": "none", "notes": "" },
     {
       "id": "comet", "name": "Comet", "sigil": "☄", "art": "img/cards/comet.jpg", "known": true,
       "holder": null, "location": "hell", "effectStatus": "none", "notes": "",
@@ -167,10 +160,11 @@
         "action": "As an action, you can brandish this card and use it to cast the Contact Other Plane spell. When you cast the spell in this way, your questions are answered by the mysterious figure depicted on the card. Once this property is used, it can't be used again until the next dawn."
       }
     },
-    { "id": "unknown-dwarves-1", "name": "Unknown card", "sigil": "?", "art": "img/cards/back.jpg", "known": false, "summary": null, "holder": null, "location": "dwarves", "effectStatus": "none", "notes": "" },
-    { "id": "unknown-dwarves-2", "name": "Unknown card", "sigil": "?", "art": "img/cards/back.jpg", "known": false, "summary": null, "holder": null, "location": "dwarves", "effectStatus": "none", "notes": "" },
-    { "id": "unknown-dwarves-3", "name": "Unknown card", "sigil": "?", "art": "img/cards/back.jpg", "known": false, "summary": null, "holder": null, "location": "dwarves", "effectStatus": "none", "notes": "" },
-    { "id": "unknown-euryale-partner", "name": "Unknown card", "sigil": "?", "art": "img/cards/back.jpg", "known": false, "summary": null, "holder": null, "location": "euryale-partner", "effectStatus": "none", "notes": "" },
-    { "id": "unknown-amrock-lake", "name": "Unknown card", "sigil": "?", "art": "img/cards/back.jpg", "known": false, "summary": null, "holder": null, "location": "amrock-lake", "effectStatus": "none", "notes": "" }
+    { "id": "jester", "name": "Jester", "sigil": "♣", "art": "img/cards/jester.jpg", "known": true, "rumoured": true, "summary": null, "holder": null, "location": "unknown", "effectStatus": "none", "notes": "Associated with some sort of fey-like trickster. The figure appears more neutral chaos than straightforwardly evil, although that does not make them trustworthy." },
+    { "id": "star", "name": "Star", "sigil": "★", "art": "img/cards/star.jpg", "known": true, "rumoured": true, "summary": null, "holder": null, "location": "unknown", "effectStatus": "none", "notes": "Appears capable of enhancing an individual. The name Urbeth was mentioned in connection with it." },
+    { "id": "fates", "name": "Fates", "sigil": "∞", "art": "img/cards/fates.jpg", "known": true, "rumoured": true, "summary": null, "holder": null, "location": "unknown", "effectStatus": "none", "notes": "Connected to someone strongly aligned with divination magic." },
+    { "id": "key", "name": "Key", "sigil": "⚷", "art": "img/cards/key.jpg", "known": true, "rumoured": true, "summary": null, "holder": null, "location": "unknown", "effectStatus": "none", "notes": "Appears connected with a treasure hunter, with an additional possible link to dwarves." },
+    { "id": "void", "name": "Void", "sigil": "●", "art": "img/cards/void.jpg", "known": true, "rumoured": true, "summary": null, "holder": null, "location": "unknown", "effectStatus": "none", "notes": "Seems capable of “banishing something from memory.”" },
+    { "id": "fool", "name": "Fool", "sigil": "☾", "art": "img/cards/fool.jpg", "known": true, "rumoured": true, "summary": null, "holder": null, "location": "unknown", "effectStatus": "none", "notes": "Apparently has been used to manipulate." }
   ]
 }

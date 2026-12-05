@@ -52,6 +52,7 @@ for (const card of data.cards ?? []) {
   if (held && !chars.has(card.holder)) fail(`${where}: holder "${card.holder}" is not a character`);
   if (placed && !locs.has(card.location)) fail(`${where}: location "${card.location}" is not a location`);
   if (card.effectStatus != null && !EFFECTS.has(card.effectStatus)) fail(`${where}: effectStatus must be none, pending or resolved`);
+  if (card.rumoured != null && typeof card.rumoured !== 'boolean') fail(`${where}: rumoured must be true or false`);
   if (card.art != null && !isSafeArt(card.art)) fail(`${where}: art must be a relative path under img/`);
   if (card.effects != null) {
     if (typeof card.effects.immediate !== 'string' || !card.effects.immediate.trim()) fail(`${where}: effects.immediate must be text`);
@@ -59,11 +60,10 @@ for (const card of data.cards ?? []) {
   }
 }
 
-if (data.rumours != null) {
-  if (!Array.isArray(data.rumours)) fail('rumours must be an array');
-  else data.rumours.forEach((r, i) => {
-    if (typeof r?.card !== 'string' || !r.card.trim()) fail(`rumours[${i}].card is required`);
-    if (typeof r?.fact !== 'string' || !r.fact.trim()) fail(`rumours[${i}].fact is required`);
+if (data.reports != null) {
+  if (!Array.isArray(data.reports)) fail('reports must be an array');
+  else data.reports.forEach((r, i) => {
+    if (typeof r !== 'string' || !r.trim()) fail(`reports[${i}] must be text`);
   });
 }
 
@@ -74,5 +74,5 @@ if (errors.length) {
 }
 
 const held = data.cards.filter((c) => c.holder).length;
-const rumours = data.rumours?.length ?? 0;
-console.log(`✓ ${path} is valid: ${data.cards.length} cards, ${data.characters.length} characters, ${held} held, ${rumours} rumours.`);
+const reports = data.reports?.length ?? 0;
+console.log(`✓ ${path} is valid: ${data.cards.length} cards, ${data.characters.length} characters, ${held} held, ${reports} reports.`);

@@ -455,7 +455,7 @@ function cardTile(card, { locationMark = false } = {}) {
   const frontBadges = cardBadges(card);
   const backBadges = cardBadges(card);
   const hasMeta = frontBadges.some(Boolean);
-  const hasKnownLocation = Boolean(card.holder || card.location);
+  const hasKnownLocation = Boolean(card.holder || (card.location && card.location !== 'unknown'));
   const tile = h('article', {
     class: `card${card.effectStatus === 'pending' ? ' is-pending' : ''}`,
     tabindex: '0',
@@ -701,27 +701,22 @@ function renderParty(main) {
   }
 
   if (locations.length) {
+    const reports = state.data.reports ?? [];
     main.append(h('section', { class: 'band locations-band' },
       h('h2', {}, 'Elsewhere', h('span', { class: 'count' }, cards.filter((c) => !c.holder).length)),
       h('div', { class: 'locations-grid' }, locations),
+      reports.length
+        ? h('div', { class: 'reports' },
+            h('h3', {}, 'Reported locations'),
+            h('ul', {}, reports.map((r) => h('li', {}, r))))
+        : null,
     ));
   }
 }
 
 function renderCards(main) {
-  const rumoured = (state.data.rumours ?? []).map((r) => {
-    const slug = r.card.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-    return {
-      id: `rumour-${slug}`,
-      name: r.card,
-      art: `img/cards/${slug}.jpg`,
-      known: true,
-      rumoured: true,
-      notes: r.fact,
-    };
-  });
-
-  const cards = [...activeCards().filter((c) => c.known !== false), ...rumoured]
+  const cards = activeCards()
+    .filter((c) => c.known !== false)
     .sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }));
 
   main.append(h('section', { class: 'band' },

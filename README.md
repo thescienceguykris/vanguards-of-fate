@@ -31,12 +31,14 @@ This tracker is only for the **22-card deck**.
 
 - `characters`: your party. `id` must be lowercase letters, numbers and hyphens.
 - `locations`: anywhere a card can be other than with a character. Add your own, such as `{ "id": "vault", "name": "Guild vault" }`.
-- `rumours`: facts the party has heard about cards they have not fully identified or located. Each entry is `{ "card": "Jester", "fact": "..." }`, and appears as a rumoured card on the Known cards page.
+- `reports`: text notes about where cards are reported to be when the specific card isn’t known yet.
 - `cards[]`: each card has either `holder` (a character id) **or** `location` (a location id). Never both.
 - `known`: set to `false` for a face-down card whose name and effect are unknown; the site shows a card back and no effect text.
+- `rumoured`: set to `true` for a card known only by name and reputation, with the facts in `notes`.
 - `destroyed`: set to `true` for a card that has been destroyed but still needs tracking.
 - `art`: path to the card's art image, for example `img/cards/balance.jpg`. If omitted, the built-in SVG silhouette is used.
 - `effects`: optional `{ "immediate": "...", "action": "..." }` text for the drawn/immediate effect and the card’s magic-item action.
+- `notes`: free-text notes, including rumour facts for cards whose full effect isn’t known.
 - `effectStatus`: `none`, `pending` (for example, an unused Sage) or `resolved`.
 
 ## Run locally
