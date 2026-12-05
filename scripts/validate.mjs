@@ -29,7 +29,6 @@ function uniqueIds(list, label) {
 }
 
 if (!data.party?.name) fail('party.name is required');
-if (![13, 22].includes(Number(data.deck?.variant))) fail('deck.variant must be 13 or 22');
 if (!Array.isArray(data.characters)) fail('characters must be an array');
 if (!Array.isArray(data.locations)) fail('locations must be an array');
 if (!Array.isArray(data.cards)) fail('cards must be an array');
@@ -46,7 +45,6 @@ for (const card of data.cards ?? []) {
   if (held && !chars.has(card.holder)) fail(`${where}: holder "${card.holder}" is not a character`);
   if (placed && !locs.has(card.location)) fail(`${where}: location "${card.location}" is not a location`);
   if (card.effectStatus != null && !EFFECTS.has(card.effectStatus)) fail(`${where}: effectStatus must be none, pending or resolved`);
-  if (typeof card.in13 !== 'boolean') fail(`${where}: in13 must be true or false`);
   if (card.effects != null) {
     if (typeof card.effects.immediate !== 'string' || !card.effects.immediate.trim()) fail(`${where}: effects.immediate must be text`);
     if (typeof card.effects.action !== 'string' || !card.effects.action.trim()) fail(`${where}: effects.action must be text`);

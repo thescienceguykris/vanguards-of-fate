@@ -397,7 +397,6 @@ function artSvg(card) {
 const state = {
   data: null,
   view: 'party',
-  filter: 'all',
 };
 
 /* ---------- tiny DOM helper (text only, never innerHTML) ---------- */
@@ -421,19 +420,7 @@ const $ = (sel) => document.querySelector(sel);
 
 /* ---------- data helpers ---------- */
 
-const activeCards = () =>
-  state.data.cards.filter((c) => Number(state.data.deck.variant) === 22 || c.in13);
-const charById = (id) => state.data.characters.find((c) => c.id === id);
-const locById = (id) => state.data.locations.find((l) => l.id === id);
-
-function whereLabel(card) {
-  if (card.holder) return charById(card.holder)?.name ?? 'Unknown character';
-  return locById(card.location)?.name ?? 'Unknown';
-}
-
-function whereKey(card) {
-  return card.holder ? `char:${card.holder}` : `loc:${card.location}`;
-}
+const activeCards = () => state.data.cards;
 
 /* ---------- card artwork ---------- */
 
@@ -464,10 +451,10 @@ function cardBadges(card) {
   ];
 }
 
-function cardTile(card, { showWhere = true } = {}) {
+function cardTile(card) {
   const frontBadges = cardBadges(card);
   const backBadges = cardBadges(card);
-  const hasMeta = showWhere || frontBadges.some(Boolean);
+  const hasMeta = frontBadges.some(Boolean);
   const tile = h('article', {
     class: `card${card.effectStatus === 'pending' ? ' is-pending' : ''}`,
     tabindex: '0',
@@ -482,11 +469,7 @@ function cardTile(card, { showWhere = true } = {}) {
           h('div', { class: 'card-banner' },
             h('h3', {}, card.name),
             h('span', { class: 'flip-icon', 'aria-hidden': 'true' }, '↻')),
-          hasMeta
-            ? h('div', { class: 'card-body' },
-                showWhere ? h('p', { class: 'where' }, whereLabel(card)) : null,
-                frontBadges)
-            : null,
+          hasMeta ? h('div', { class: 'card-body' }, frontBadges) : null,
         ),
       ),
       h('div', { class: 'card-face card-back', 'aria-hidden': 'true' },
@@ -495,7 +478,6 @@ function cardTile(card, { showWhere = true } = {}) {
             h('h3', {}, card.name),
             h('span', { class: 'flip-icon', 'aria-hidden': 'true' }, '↺')),
           h('div', { class: 'card-back-body' },
-            showWhere ? h('p', { class: 'where' }, whereLabel(card)) : null,
             backBadges,
             card.effects?.immediate
               ? h('div', { class: 'flip-effect' },
@@ -580,14 +562,12 @@ function renderStats() {
   const cards = activeCards();
   const held = cards.filter((c) => c.holder).length;
   const withParty = cards.filter((c) => !c.holder && c.location === 'party').length;
-  const inDeck = cards.filter((c) => !c.holder && c.location === 'deck').length;
-  const elsewhere = cards.length - held - withParty - inDeck;
+  const elsewhere = cards.length - held - withParty;
   const pending = cards.filter((c) => c.effectStatus === 'pending').length;
   const bits = [
     `${cards.length}-card deck`,
     `${held + withParty} with the party`,
   ];
-  if (inDeck) bits.push(`${inDeck} still in the deck`);
   if (elsewhere) bits.push(`${elsewhere} elsewhere`);
   if (pending) bits.push(`${pending} effect${pending === 1 ? '' : 's'} pending`);
   const nodes = [];
@@ -598,8 +578,8 @@ function renderStats() {
   $('#stats').replaceChildren(...nodes);
 }
 
-function cardStrip(cards, options) {
-  const strip = h('div', { class: 'grid' }, cards.map((c) => cardTile(c, options)));
+function cardStrip(cards) {
+  const strip = h('div', { class: 'grid' }, cards.map((c) => cardTile(c)));
   const prev = h('button', {
     type: 'button',
     class: 'strip-nav prev',
@@ -691,7 +671,7 @@ function renderParty(main) {
               h('span', { class: 'count', title: 'Cards held' }, held.length),
             ),
             held.length
-              ? cardStrip(held, { showWhere: false })
+              ? cardStrip(held)
               : h('p', { class: 'empty' }, 'No cards yet.'),
           );
         }))
@@ -701,18 +681,13 @@ function renderParty(main) {
   const locations = [];
   for (const loc of state.data.locations) {
     const here = cards.filter((c) => !c.holder && c.location === loc.id);
-    if (!here.length && loc.id !== 'deck') continue;
-    const hidden = loc.id === 'deck' && !state.data.deck.showRemaining;
+    if (!here.length) continue;
     locations.push(h('section', { class: 'location-panel', 'data-count': here.length },
       h('header', { class: 'location-head' },
         h('h3', {}, loc.name),
         h('span', { class: 'count', title: 'Cards here' }, here.length),
       ),
-      hidden
-        ? h('p', { class: 'empty' }, `${here.length} card${here.length === 1 ? '' : 's'} remain. Their faces are hidden.`)
-        : here.length
-          ? h('div', { class: 'location-cards' }, here.map((c) => cardTile(c, { showWhere: false })))
-          : h('p', { class: 'empty' }, 'The deck is empty.'),
+      h('div', { class: 'location-cards' }, here.map((c) => cardTile(c))),
     ));
   }
 
@@ -725,37 +700,16 @@ function renderParty(main) {
 }
 
 function renderCards(main) {
-  const cards = activeCards();
-  const select = h('select', { id: 'filter', 'aria-label': 'Filter by location' },
-    h('option', { value: 'all' }, 'Everywhere'),
-    h('optgroup', { label: 'Held by' },
-      state.data.characters.map((c) => h('option', { value: `char:${c.id}` }, c.name))),
-    h('optgroup', { label: 'Locations' },
-      state.data.locations.map((l) => h('option', { value: `loc:${l.id}` }, l.name))),
-    h('option', { value: 'pending' }, 'Effect pending'),
-  );
-  select.value = state.filter;
-  select.addEventListener('change', () => { state.filter = select.value; render(); });
-
-  const hideDeck = !state.data.deck.showRemaining;
-  const shown = cards
-    .filter((c) => {
-      if (hideDeck && !c.holder && c.location === 'deck') return false;
-      if (state.filter === 'all') return true;
-      if (state.filter === 'pending') return c.effectStatus === 'pending';
-      return whereKey(c) === state.filter;
-    })
-    .sort((a, b) =>
-      a.name.localeCompare(b.name, 'en', { sensitivity: 'base' })
-      || whereLabel(a).localeCompare(whereLabel(b), 'en', { sensitivity: 'base' }));
+  const cards = activeCards()
+    .filter((c) => c.known !== false)
+    .sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }));
 
   main.append(h('section', { class: 'band' },
-    h('div', { class: 'band-head' },
-      h('h2', {}, 'Every card', h('span', { class: 'count' }, shown.length)),
-      h('label', { class: 'filter' }, 'Show ', select)),
-    shown.length
-      ? h('div', { class: 'grid' }, shown.map((c) => cardTile(c)))
-      : h('p', { class: 'empty' }, 'Nothing matches that filter.'),
+    h('h2', {}, 'Known cards', h('span', { class: 'count' }, cards.length)),
+    h('p', { class: 'lede' }, 'Cards whose names and effects we have recorded.'),
+    cards.length
+      ? h('div', { class: 'grid' }, cards.map((c) => cardTile(c)))
+      : h('p', { class: 'empty' }, 'No known cards yet.'),
   ));
 }
 
@@ -769,8 +723,7 @@ function renderEffects(main) {
     h('p', { class: 'lede' }, 'Immediate effects when drawn, and the action the card can take as a magic item.'),
     h('div', { class: 'effects' }, cards.map((c) => h('details', { class: 'effect' },
       h('summary', {},
-        h('span', { class: 'effect-name' }, c.name),
-        h('span', { class: 'effect-where' }, whereLabel(c))),
+        h('span', { class: 'effect-name' }, c.name)),
       h('div', { class: 'effect-body' },
         h('p', {}, h('strong', {}, 'Immediate: '), c.effects.immediate),
         h('p', {}, h('strong', {}, 'Action: '), c.effects.action),

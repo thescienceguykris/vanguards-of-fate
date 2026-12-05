@@ -1,6 +1,5 @@
 {
   "party": { "name": "Vanguard of Fate", "tagline": "Who drew what from the Deck of Many Things, and where every card is now." },
-  "deck": { "variant": 22, "showRemaining": true },
   "characters": [
     { "id": "eli", "name": "Eli", "player": "Kris", "class": "" },
     { "id": "ciruk", "name": "Ciruk", "player": "Aaron", "class": "" },
@@ -24,7 +23,7 @@
   ],
   "cards": [
     {
-      "id": "balance", "name": "Balance", "sigil": "⚖", "art": "img/cards/balance.jpg", "known": true, "in13": false,
+      "id": "balance", "name": "Balance", "sigil": "⚖", "art": "img/cards/balance.jpg", "known": true,
       "holder": "kathryx", "location": null, "effectStatus": "none", "notes": "",
       "summary": "Your alignment flips: lawful becomes chaotic, good becomes evil, and vice versa. True neutral or unaligned characters are unaffected.",
       "effects": {
@@ -33,7 +32,7 @@
       }
     },
     {
-      "id": "euryale", "name": "Euryale", "sigil": "◉", "art": "img/cards/euryale.jpg", "known": true, "in13": true,
+      "id": "euryale", "name": "Euryale", "sigil": "◉", "art": "img/cards/euryale.jpg", "known": true,
       "holder": "eli", "location": null, "effectStatus": "none", "notes": "",
       "summary": "A medusa-faced curse: −2 to saving throws until a god or the Fates card lifts it.",
       "effects": {
@@ -42,7 +41,7 @@
       }
     },
     {
-      "id": "knight", "name": "Knight", "sigil": "♞", "art": "img/cards/knight.jpg", "known": true, "in13": true,
+      "id": "knight", "name": "Knight", "sigil": "♞", "art": "img/cards/knight.jpg", "known": true,
       "holder": "eli", "location": null, "effectStatus": "none", "notes": "",
       "summary": "A 4th-level fighter appears and serves you loyally until death.",
       "effects": {
@@ -51,7 +50,7 @@
       }
     },
     {
-      "id": "moon", "name": "Moon", "sigil": "☽", "art": "img/cards/moon.jpg", "known": true, "in13": true,
+      "id": "moon", "name": "Moon", "sigil": "☽", "art": "img/cards/moon.jpg", "known": true,
       "holder": "ciruk", "location": null, "effectStatus": "none", "notes": "",
       "summary": "You're granted 1d3 wishes.",
       "effects": {
@@ -60,7 +59,7 @@
       }
     },
     {
-      "id": "rogue", "name": "Rogue", "sigil": "♠", "art": "img/cards/rogue.jpg", "known": true, "in13": true,
+      "id": "rogue", "name": "Rogue", "sigil": "♠", "art": "img/cards/rogue.jpg", "known": true,
       "holder": "ciruk", "location": null, "effectStatus": "none", "notes": "",
       "summary": "An NPC of the DM's choosing secretly turns against you.",
       "effects": {
@@ -69,7 +68,7 @@
       }
     },
     {
-      "id": "sun", "name": "Sun", "sigil": "☀", "art": "img/cards/sun.jpg", "known": true, "in13": true,
+      "id": "sun", "name": "Sun", "sigil": "☀", "art": "img/cards/sun.jpg", "known": true,
       "holder": "kathryx", "location": null, "effectStatus": "none", "notes": "",
       "summary": "Gain 50,000 XP and a wondrous item appears in your hands.",
       "effects": {
@@ -78,7 +77,7 @@
       }
     },
     {
-      "id": "talons", "name": "Talons", "sigil": "⚔", "art": "img/cards/talons.jpg", "known": true, "in13": false,
+      "id": "talons", "name": "Talons", "sigil": "⚔", "art": "img/cards/talons.jpg", "known": true,
       "holder": "kathryx", "location": null, "effectStatus": "none", "notes": "",
       "summary": "Every magic item you wear or carry is destroyed. Artifacts just vanish.",
       "effects": {
@@ -87,7 +86,7 @@
       }
     },
     {
-      "id": "donjon", "name": "Donjon", "sigil": "⛓", "art": "img/cards/donjon.jpg", "known": true, "in13": false,
+      "id": "donjon", "name": "Donjon", "sigil": "⛓", "art": "img/cards/donjon.jpg", "known": true,
       "holder": "alejandro", "location": null, "effectStatus": "none", "notes": "",
       "summary": "You vanish into extradimensional imprisonment. Your gear stays behind.",
       "effects": {
@@ -96,7 +95,7 @@
       }
     },
     {
-      "id": "gem", "name": "Gem", "sigil": "◆", "art": "img/cards/gem.jpg", "known": true, "in13": false,
+      "id": "gem", "name": "Gem", "sigil": "◆", "art": "img/cards/gem.jpg", "known": true,
       "holder": "kathryx", "location": null, "effectStatus": "none", "notes": "",
       "summary": "Treasure appears: a hoard of jewellery or gems worth 50,000 gp.",
       "effects": {
@@ -105,7 +104,7 @@
       }
     },
     {
-      "id": "puzzle", "name": "Puzzle", "sigil": "✧", "art": "img/cards/puzzle.jpg", "known": true, "in13": false,
+      "id": "puzzle", "name": "Puzzle", "sigil": "✧", "art": "img/cards/puzzle.jpg", "known": true,
       "holder": "alejandro", "location": null, "effectStatus": "none", "notes": "",
       "summary": "Permanently reduce Intelligence by 1d4 + 1 (minimum 1). You may draw one extra card.",
       "effects": {
@@ -114,7 +113,7 @@
       }
     },
     {
-      "id": "ruin", "name": "Ruin", "sigil": "♜", "art": "img/cards/ruin.jpg", "known": true, "in13": true,
+      "id": "ruin", "name": "Ruin", "sigil": "♜", "art": "img/cards/ruin.jpg", "known": true,
       "holder": "alejandro", "location": null, "effectStatus": "none", "notes": "",
       "summary": "All wealth you carry or own, apart from magic items, is lost.",
       "effects": {
@@ -123,7 +122,7 @@
       }
     },
     {
-      "id": "throne", "name": "Throne", "sigil": "♛", "art": "img/cards/throne.jpg", "known": true, "in13": true,
+      "id": "throne", "name": "Throne", "sigil": "♛", "art": "img/cards/throne.jpg", "known": true,
       "holder": "alejandro", "location": null, "effectStatus": "none", "notes": "",
       "summary": "Expertise in Persuasion, and a keep in the world is yours if you can clear it.",
       "effects": {
@@ -131,9 +130,9 @@
         "action": "As an action, you can speak a command word while holding this card to gain advantage on Charisma (Intimidation or Persuasion) checks for 1 minute. In addition, for that duration, you can use this card to cast the Command spell (save DC 17) as an action. Once this property is used, it can't be used again until the next dawn."
       }
     },
-    { "id": "unknown-whereabouts", "name": "Unknown card", "sigil": "?", "art": "img/cards/back.jpg", "known": false, "in13": false, "summary": null, "holder": null, "location": "unknown", "effectStatus": "none", "notes": "" },
+    { "id": "unknown-whereabouts", "name": "Unknown card", "sigil": "?", "art": "img/cards/back.jpg", "known": false, "summary": null, "holder": null, "location": "unknown", "effectStatus": "none", "notes": "" },
     {
-      "id": "comet", "name": "Comet", "sigil": "☄", "art": "img/cards/comet.jpg", "known": true, "in13": false,
+      "id": "comet", "name": "Comet", "sigil": "☄", "art": "img/cards/comet.jpg", "known": true,
       "holder": null, "location": "hell", "effectStatus": "none", "notes": "",
       "summary": "Beat the next hostile monster entirely on your own and you gain enough XP for a level.",
       "effects": {
@@ -142,7 +141,7 @@
       }
     },
     {
-      "id": "flames", "name": "Flames", "sigil": "♨", "art": "img/cards/flames.jpg", "known": true, "in13": true,
+      "id": "flames", "name": "Flames", "sigil": "♨", "art": "img/cards/flames.jpg", "known": true,
       "holder": null, "location": "hell", "effectStatus": "none", "notes": "",
       "summary": "A powerful devil becomes your sworn enemy.",
       "effects": {
@@ -151,7 +150,7 @@
       }
     },
     {
-      "id": "skull", "name": "Skull", "sigil": "☠", "art": "img/cards/skull.jpg", "known": true, "in13": true,
+      "id": "skull", "name": "Skull", "sigil": "☠", "art": "img/cards/skull.jpg", "known": true,
       "holder": null, "location": "hell", "effectStatus": "none", "notes": "",
       "summary": "An avatar of death appears and fights you alone.",
       "effects": {
@@ -160,7 +159,7 @@
       }
     },
     {
-      "id": "sage", "name": "Sage", "sigil": "☉", "art": "img/cards/sage.jpg", "known": true, "in13": false,
+      "id": "sage", "name": "Sage", "sigil": "☉", "art": "img/cards/sage.jpg", "known": true,
       "holder": null, "location": "unknown", "effectStatus": "none", "destroyed": true, "notes": "Ripped up and scattered across the world.",
       "summary": "Within a year, meditate on a question and receive a truthful answer, with the wisdom to apply it.",
       "effects": {
@@ -168,10 +167,10 @@
         "action": "As an action, you can brandish this card and use it to cast the Contact Other Plane spell. When you cast the spell in this way, your questions are answered by the mysterious figure depicted on the card. Once this property is used, it can't be used again until the next dawn."
       }
     },
-    { "id": "unknown-dwarves-1", "name": "Unknown card", "sigil": "?", "art": "img/cards/back.jpg", "known": false, "in13": false, "summary": null, "holder": null, "location": "dwarves", "effectStatus": "none", "notes": "" },
-    { "id": "unknown-dwarves-2", "name": "Unknown card", "sigil": "?", "art": "img/cards/back.jpg", "known": false, "in13": false, "summary": null, "holder": null, "location": "dwarves", "effectStatus": "none", "notes": "" },
-    { "id": "unknown-dwarves-3", "name": "Unknown card", "sigil": "?", "art": "img/cards/back.jpg", "known": false, "in13": false, "summary": null, "holder": null, "location": "dwarves", "effectStatus": "none", "notes": "" },
-    { "id": "unknown-euryale-partner", "name": "Unknown card", "sigil": "?", "art": "img/cards/back.jpg", "known": false, "in13": false, "summary": null, "holder": null, "location": "euryale-partner", "effectStatus": "none", "notes": "" },
-    { "id": "unknown-amrock-lake", "name": "Unknown card", "sigil": "?", "art": "img/cards/back.jpg", "known": false, "in13": false, "summary": null, "holder": null, "location": "amrock-lake", "effectStatus": "none", "notes": "" }
+    { "id": "unknown-dwarves-1", "name": "Unknown card", "sigil": "?", "art": "img/cards/back.jpg", "known": false, "summary": null, "holder": null, "location": "dwarves", "effectStatus": "none", "notes": "" },
+    { "id": "unknown-dwarves-2", "name": "Unknown card", "sigil": "?", "art": "img/cards/back.jpg", "known": false, "summary": null, "holder": null, "location": "dwarves", "effectStatus": "none", "notes": "" },
+    { "id": "unknown-dwarves-3", "name": "Unknown card", "sigil": "?", "art": "img/cards/back.jpg", "known": false, "summary": null, "holder": null, "location": "dwarves", "effectStatus": "none", "notes": "" },
+    { "id": "unknown-euryale-partner", "name": "Unknown card", "sigil": "?", "art": "img/cards/back.jpg", "known": false, "summary": null, "holder": null, "location": "euryale-partner", "effectStatus": "none", "notes": "" },
+    { "id": "unknown-amrock-lake", "name": "Unknown card", "sigil": "?", "art": "img/cards/back.jpg", "known": false, "summary": null, "holder": null, "location": "amrock-lake", "effectStatus": "none", "notes": "" }
   ]
 }

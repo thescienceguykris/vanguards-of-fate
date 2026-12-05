@@ -27,17 +27,17 @@ CI runs `scripts/validate.mjs`, which fails the build if a card points at a char
 
 ### deck.json in brief
 
+This tracker is only for the **22-card deck**.
+
 - `characters`: your party. `id` must be lowercase letters, numbers and hyphens.
-- `locations`: anywhere a card can be other than with a character. Add your own, such as `{ "id": "vault", "name": "Guild vault" }`. If you use a `deck` location, `deck.showRemaining` controls whether its cards are shown.
+- `locations`: anywhere a card can be other than with a character. Add your own, such as `{ "id": "vault", "name": "Guild vault" }`.
 - `rumours`: facts the party has heard about cards they have not fully identified or located. Each entry is `{ "card": "Jester", "fact": "..." }`.
 - `cards[]`: each card has either `holder` (a character id) **or** `location` (a location id). Never both.
-- `known`: set to `false` for a face-down card whose name and effect are unknown; the site shows a card back instead of a summary.
+- `known`: set to `false` for a face-down card whose name and effect are unknown; the site shows a card back and no effect text.
 - `destroyed`: set to `true` for a card that has been destroyed but still needs tracking.
 - `art`: path to the card's art image, for example `img/cards/balance.jpg`. If omitted, the built-in SVG silhouette is used.
 - `effects`: optional `{ "immediate": "...", "action": "..." }` text for the drawn/immediate effect and the card’s magic-item action.
 - `effectStatus`: `none`, `pending` (for example, an unused Sage) or `resolved`.
-- `deck.variant`: `22` for the full deck or `13` for the smaller deck (only cards with `in13: true` appear).
-- `deck.showRemaining`: set to `false` to hide undrawn cards from players. They'll see only a count.
 
 ## Run locally
 
